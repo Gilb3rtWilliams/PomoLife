@@ -1,0 +1,22 @@
+{
+  "applicationId": "local.pomolife.app",
+  "version": "1.0.0",
+  "defaultMode": "window",
+  "documentRoot": "/resources/",
+  "url": "/",
+  "port": 0,
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "dataLocation": "system",
+  "tokenSecurity": "one-time",
+  "logging": { "enabled": false, "writeToLogFile": false },
+  "nativeAllowList": ["app.exit", "storage.getData", "storage.setData", "os.showNotification", "os.showSaveDialog", "filesystem.writeFile", "window.setTitle", "window.focus"],
+  "modes": {
+    "window": {
+      "title": "PomoLife", "width": 720, "height": 860, "minWidth": 380, "minHeight": 560,
+      "icon": "/resources/icon.png", "center": true, "resizable": true,
+      "exitProcessOnClose": true, "enableInspector": false
+    }
+  },
+  "cli": { "binaryName": "PomoLife", "resourcesPath": "/resources/", "clientLibrary": "/resources/neutralino.js", "binaryVersion": "6.4.0", "clientVersion": "6.4.0" }
+}

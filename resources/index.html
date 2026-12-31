@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PomoLife</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="wrap">
+<header><div class="brand"><img src="icon.png" alt="">PomoLife</div>
+<nav><button data-open="report">Report</button><button data-open="settings">Settings</button></nav></header>
+<div class="progress"><i id="bar"></i></div>
+<section class="card timer">
+ <div class="tabs">
+  <button data-mode="focus">Pomodoro</button><button data-mode="short">Short Break</button><button data-mode="long">Long Break</button>
+ </div>
+ <div id="time">25:00</div>
+ <div class="controls"><span class="side"><button id="reset" title="Reset (R)">Reset</button></span><button id="start">START</button><span class="side"><button id="skip" title="Skip (S)">Skip</button></span></div>
+</section>
+<div class="status"><button id="count" title="Click to reset the count">#1</button><p id="now">Time to focus!</p></div>
+<section class="tasks">
+ <div class="head"><h2>Tasks</h2><div class="menuwrap"><button id="menuBtn" aria-label="Task menu">&#8942;</button>
+  <div id="menu" hidden>
+   <button id="clearDone">Clear finished tasks</button><button id="clearActs">Clear act pomodoros</button>
+   <button id="saveTpl">Save list as template</button><button id="useTpl">Add from template</button><button id="clearAll">Clear all tasks</button>
+  </div></div></div>
+ <ul id="list"></ul>
+ <button id="add">+ Add Task</button>
+ <div id="summary" hidden></div>
+</section>
+</div>
+<dialog id="taskDlg"><form method="dialog">
+ <input id="tName" placeholder="What are you working on?" maxlength="200" required>
+ <label>Estimated pomodoros<input id="tEst" type="number" min="1" max="99" value="1"></label>
+ <label id="actRow">Completed pomodoros<input id="tAct" type="number" min="0" max="999" value="0"></label>
+ <input id="tProject" placeholder="Project (optional)" maxlength="60">
+ <textarea id="tNote" placeholder="Note (optional)" rows="3"></textarea>
+ <div class="row"><button type="button" id="tDelete" class="link">Delete</button><span></span><button type="button" data-close>Cancel</button><button class="primary" value="save">Save</button></div>
+</form></dialog>
+<dialog id="settings"><h3>Settings</h3><div id="setBody"></div><div class="row"><span></span><button class="primary" data-close>Done</button></div></dialog>
+<dialog id="report"><h3>Report</h3><div id="repBody"></div><div class="row"><button id="csv" class="link">Export CSV</button><span></span><button class="primary" data-close>Close</button></div></dialog>
+<dialog id="ask"><form method="dialog"><p id="askText"></p><input id="askInput"><div id="askList"></div><div class="row"><span></span><button value="no" formnovalidate>Cancel</button><button class="primary" value="yes">OK</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="neutralino.js"></script><script src="app.js"></script>
+</body></html>
